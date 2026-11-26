@@ -67,8 +67,15 @@
   (global-corfu-mode t)
   (corfu-auto t)
   (corfu-quit-no-match 'separator)
+  :config
+  (keymap-unset corfu-map "RET")
   :hook
-  (corfu-mode . corfu-popupinfo-mode))
+  ((corfu-mode . corfu-popupinfo-mode)
+   (corfu-mode . corfu-echo-mode))
+  :bind
+  ("TAB" . corfu-complete)
+  (:map corfu-map
+        ("M-j" . corfu-quick-complete)))
 
 (use-package cape
   :bind ("C-c p" . cape-prefix-map)
