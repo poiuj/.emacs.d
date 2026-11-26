@@ -17,7 +17,9 @@
 (use-package exec-path-from-shell
   :if (eq window-system 'ns)
   :config
-  (exec-path-from-shell-copy-env "PATH"))
+  (exec-path-from-shell-copy-env "PATH")
+  ;; Try to find gls after exec path is patched
+  (custom-reevaluate-setting 'insert-directory-program))
 
 (use-package which-key
   :ensure nil
