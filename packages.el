@@ -289,7 +289,11 @@
 (use-package ace-window
   :bind ("M-o" . ace-window))
 
-(use-package markdown-mode)
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
+  :config
+  (require 'markdown-ts-mode-x))
 (use-package markdown-mermaid)
 
 (use-package ruby-mode
