@@ -271,6 +271,16 @@
 (use-package markdown-mode)
 (use-package markdown-mermaid)
 
+(use-package ruby-mode
+  :ensure nil
+  :custom
+  (ruby-insert-encoding-magic-comment nil))
+
+(use-package ruby-end
+  :hook ruby-mode)
+
+(use-package protobuf-mode)
+
 ;;; global stuff
 (use-package emacs
   :ensure nil
@@ -312,15 +322,6 @@
   (define-key input-decode-map "\e[101~" (kbd "C-;"))
   (define-key input-decode-map "\e[102~" (kbd "C-,")))
 
-(use-package ruby-mode
-  :ensure nil
-  :custom
-  (ruby-insert-encoding-magic-comment nil))
-
-(use-package ruby-end
-  :hook ruby-mode)
-
-(use-package protobuf-mode)
 
 (use-package emacs
   :ensure nil
