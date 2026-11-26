@@ -163,6 +163,27 @@
   :init
   (vertico-mode))
 
+(use-package vertico-directory
+  :after vertico
+  :ensure nil
+  :bind (:map vertico-map
+              ("RET" . vertico-directory-enter)
+              ("DEL" . vertico-directory-delete-char)
+              ("M-DEL" . vertico-directory-delete-word))
+  :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
+
+(use-package vertico-quick
+  :after vertico
+  :ensure nil
+  :bind (:map vertico-map
+              ("M-j" . vertico-quick-exit)
+              ("M-J" . vertico-quick-insert)))
+
+(use-package vertico-suspend
+  :after vertico
+  :ensure nil
+  :bind ("M-Z" . vertico-suspend))
+
 (use-package orderless
   :custom
   (completion-styles '(orderless basic))
@@ -315,13 +336,16 @@
   ;; disable TLS 1.0 and 1.1
   (gnutls-algorithm-priority "NORMAL:-VERS-TLS1.1:-VERS-TLS1.0")
 
+  (enable-recursive-minibuffers t)
+
   :config
   ;; Make the following shortcuts work over a terminal. To work it
   ;; requires to configure the terminal emulator accordingly.
   (define-key input-decode-map "\e[100~" (kbd "C-."))
   (define-key input-decode-map "\e[101~" (kbd "C-;"))
-  (define-key input-decode-map "\e[102~" (kbd "C-,")))
+  (define-key input-decode-map "\e[102~" (kbd "C-,"))
 
+  (minibuffer-depth-indicate-mode 1))
 
 (use-package emacs
   :ensure nil
